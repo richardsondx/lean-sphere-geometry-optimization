@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
-Sphere geometry optimization in Lean. The library builds the recorded pair distance class of point configurations on the unit sphere: a configuration is recorded by the list of its pair distances, its Thomson energy is the sum of 1 / d over the pairs, and its minimum distance is a value in the list that is at most each entry. It proves the energy of the antipodal pair (1 / 2), the equilateral triangle (sqrt 3), and the square (1 + 2 * sqrt 2), the square of the tetrahedron energy (27 / 2), a lower bound for records of equal pair distances, and the minimum distance values of the antipodal, triangle, and square records. It states the Thomson problem class, the Thomson optimality class for N = 9 and N = 10, and the Tammes problem class as recorded schema forms with named parameters. No minimizer and no optimal value is proved. On Thomson optimality at N = 9 and N = 10, external claims exist and their Python checkers passed in a separate run, but no Lean check of those claims has run, so this library does not state and does not use them. Lean checks every theorem.
+Sphere geometry optimization in Lean. The library builds the recorded pair distance class of point configurations on the unit sphere: a configuration is recorded by the list of its pair distances, its Thomson energy is the sum of 1 / d over the pairs, and its minimum distance is a value in the list that is at most each entry. It proves the energy of the antipodal pair (1 / 2), the equilateral triangle (sqrt 3), and the square (1 + 2 * sqrt 2), the square of the tetrahedron energy (27 / 2), a lower bound for records of equal pair distances, and the minimum distance values of the antipodal, triangle, and square records. It states the Thomson problem class, the Thomson optimality class for N = 9 and N = 10, and the Tammes problem class as recorded schema forms with named parameters. No minimizer and no optimal value is proved. On Thomson optimality at N = 9 and N = 10, external claims exist, but no Lean check of those claims has run, so this library does not state and does not use them. Lean checks every theorem.
 
 ## Part of Physics in Lean
 
@@ -47,8 +47,8 @@ Thirteen named theorems, all inside the axiom allowlist. Each one depends on exa
 
 Three statements sit in the same file, stated and not proved:
 
-- `ThomsonProblemStatement`: a recorded schema form of the Thomson problem class, the bench task thomson-large-n. `EnergyOf` and `IsMinEnergy` are parameters that mark configuration energies and least energies. The schema says a least energy exists at each N from 2 on, and each configuration energy at that N is at least it.
-- `ThomsonOptimalityStatement`: a recorded schema form of the Thomson optimality class for N = 9 and N = 10, the bench task thomson-optimality. `EnergyOf` is a parameter as in the Thomson problem statement. The schema says the recorded values E9 and E10 are lower bounds for the energy of each configuration at those counts. This library does not use the external claims of Graham and Xie (2026). No Lean check of those claims has run.
+- `ThomsonProblemStatement`: a recorded schema form of the Thomson problem class. `EnergyOf` and `IsMinEnergy` are parameters that mark configuration energies and least energies. The schema says a least energy exists at each N from 2 on, and each configuration energy at that N is at least it.
+- `ThomsonOptimalityStatement`: a recorded schema form of the Thomson optimality class for N = 9 and N = 10, the bench task thomson-optimality. `EnergyOf` is a parameter as in the Thomson problem statement. The schema says the parameters E9 and E10 are lower bounds for the energy of each configuration at those counts. E9 and E10 are parameters of ThomsonOptimalityStatement. No numeric values for them are supplied in this file, and no source for numeric values is claimed. This library does not use the external claims of Graham and Xie (2026). No Lean check of those claims has run.
 - `TammesProblemStatement`: a recorded schema form of the Tammes problem class, the bench task tammes-spherical-codes. `MaxMinDist` is a parameter that marks the largest minimum pair distance at each N. The schema records the known values at N = 2 and N = 3, and says a value exists at each N from 2 on.
 
 Lean exits 0, no sorry, no admit.
@@ -65,8 +65,8 @@ Lean exits 0, no sorry, no admit.
 ## What this project does not claim
 
 - It does not prove Thomson optimality at any N, and not at N = 9 and N = 10. Optimality is stated as a recorded schema form only, and it is open here.
-- It does not use the external Thomson optimality claims of Graham and Xie (2026). Their Python checkers passed in a separate run. No Lean check of those claims has run.
-- It does not solve the bench tasks thomson-large-n, thomson-optimality, or tammes-spherical-codes. All three are stated as recorded schema forms only.
+- It does not use the external Thomson optimality claims of Graham and Xie (2026). No Lean check of those claims has run.
+- It does not solve the bench tasks thomson-optimality or tammes-spherical-codes. Both are stated as recorded schema forms only. It does not solve the bench task thomson-large-n. The large N expansion is not built here. See GAP G3.
 - It does not build a point configuration on the sphere in Euclidean space, a spherical code, or a Delsarte bound. GAP.md names those steps.
 - It does not state the Kelvin foam problem or the Lennard-Jones and Morse cluster problems of the same bench subfield. GAP.md names them.
 

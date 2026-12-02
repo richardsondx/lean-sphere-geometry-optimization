@@ -33,16 +33,15 @@ and it proves the minimum distance values of the antipodal,
 triangle, and square records.
 
 The stated layer is the optimal side. The Thomson problem
-class of the bench task thomson-large-n, the Thomson
+class, the Thomson
 optimality class of the bench task thomson-optimality, and
 the Tammes problem class of the bench task
 tammes-spherical-codes are stated as recorded schema forms
 with named parameters. Each one is labelled a recorded
 schema form in its docstring. No minimizer and no optimal
 value is proved here. On Thomson optimality for N = 9 and
-N = 10: external claims exist (Graham and Xie, 2026), and
-their Python checkers passed in a separate run, but no Lean
-check of those claims has run, so this library does not
+N = 10: external claims exist (Graham and Xie, 2026), but
+no Lean check of those claims has run, so this library does not
 state and does not use them. Optimality at N = 9 and N = 10
 is open here. That layer is the GAP step.
 
@@ -84,8 +83,8 @@ Tammes problem maximizes. -/
 def IsMinDist (pairs : List ℝ) (m : ℝ) : Prop :=
   m ∈ pairs ∧ ∀ d ∈ pairs, m ≤ d
 
-/-- A recorded schema form of the Thomson problem class,
-the bench task thomson-large-n. `EnergyOf` is a parameter:
+/-- A recorded schema form of the Thomson problem class.
+`EnergyOf` is a parameter:
 `EnergyOf N E` marks E as the Thomson energy of some
 configuration of N points on the unit sphere.
 `IsMinEnergy` is a parameter: `IsMinEnergy N E` marks E as
@@ -107,13 +106,13 @@ def ThomsonProblemStatement
 /-- A recorded schema form of the Thomson optimality class
 for N = 9 and N = 10, the bench task thomson-optimality.
 `EnergyOf` is a parameter as in ThomsonProblemStatement.
-The schema says the recorded values E9 and E10 are lower
+The schema says the parameters E9 and E10 are lower
 bounds for the energy of each configuration at N = 9 and
 N = 10: no configuration at those counts has lower energy.
+No numeric values for E9 and E10 are supplied in this file.
 This file does not prove this statement, and it does not
 use the external optimality claims of Graham and Xie
-(2026): those claims rest on Python checkers, no Lean check
-of them has run, and their verdicts stand at partial.
+(2026): no Lean check of them has run.
 Optimality at N = 9 and N = 10 is open here. That layer is
 the GAP step. -/
 def ThomsonOptimalityStatement (EnergyOf : ℕ → ℝ → Prop)
